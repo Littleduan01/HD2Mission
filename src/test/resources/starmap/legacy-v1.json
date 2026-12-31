@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "planets": [
+    {
+      "id": "earth", "name": "地球", "appearance": "earth",
+      "x": 0.0, "y": 0.0, "radius": 0.28, "radius_km": 6371.0, "status": "preview", "reason": "母星仅供预览",
+      "missions": []
+    },
+    {
+      "id": "cinder", "name": "烬石星", "appearance": "basalt",
+      "x": -0.66, "y": -0.29, "radius": 0.145, "radius_km": 4820.0, "status": "open", "reason": "",
+      "missions": [
+        {"id": "cinder_rift", "title": "断层哨站", "summary": "勘察雷达站，清理虫巢。与其他选点共用玄武岩任务模板。", "lat": 9, "lon": 0, "status": "open", "content": "TEST"},
+        {"id": "cinder_shelf", "title": "熔岩台地", "summary": "勘察雷达站，清理虫巢。与其他选点共用玄武岩任务模板。", "lat": -19, "lon": 60, "status": "open", "content": "TEST"},
+        {"id": "cinder_basin", "title": "灰岩盆地", "summary": "勘察雷达站，清理虫巢。与其他选点共用玄武岩任务模板。", "lat": 26, "lon": 170, "status": "open", "content": "TEST"}
+      ]
+    },
+    {
+      "id": "frost", "name": "霜带星", "appearance": "ice",
+      "x": 0.085, "y": -0.68, "radius": 0.10, "radius_km": 3950.0, "status": "preview", "reason": "冰原地表仅供预览",
+      "missions": []
+    },
+    {
+      "id": "dune", "name": "砂海星", "appearance": "desert",
+      "x": 0.72, "y": -0.17, "radius": 0.126, "radius_km": 5410.0, "status": "locked", "reason": "该区域尚未开放",
+      "missions": []
+    },
+    {
+      "id": "flare", "name": "赤熔星", "appearance": "ember",
+      "x": 0.42, "y": 0.56, "radius": 0.133, "radius_km": 5180.0, "status": "open", "reason": "",
+      "missions": [
+        {"id": "flare_ridge", "title": "赤色山脊", "summary": "勘察雷达站，清理虫巢。与其他选点共用玄武岩任务模板。", "lat": -8, "lon": 0, "status": "open", "content": "TEST"},
+        {"id": "flare_caldera", "title": "火山口", "summary": "勘察雷达站，清理虫巢。与其他选点共用玄武岩任务模板。", "lat": 22, "lon": 60, "status": "open", "content": "TEST"},
+        {"id": "flare_breach", "title": "南部裂谷", "summary": "勘察雷达站，清理虫巢。与其他选点共用玄武岩任务模板。", "lat": -26, "lon": 170, "status": "open", "content": "TEST"}
+      ]
+    },
+    {
+      "id": "storm", "name": "风暴星", "appearance": "gas",
+      "x": -0.44, "y": 0.53, "radius": 0.15, "radius_km": 28400.0, "status": "locked", "reason": "气态巨行星无法着陆",
+      "missions": []
+    }
+  ]
+}

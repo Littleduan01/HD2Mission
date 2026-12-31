@@ -1,0 +1,12 @@
+{
+  "loader": "neoforge:obj",
+  "model": "hd2mission:models/item/evac_beacon_landed.obj",
+  "mtl_override": "hd2mission:models/item/evac_beacon.mtl",
+  "render_type": "minecraft:cutout",
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "textures": {
+    "texture0": "hd2mission:item/evac_beacon",
+    "particle": "hd2mission:item/evac_beacon"
+  }
+}

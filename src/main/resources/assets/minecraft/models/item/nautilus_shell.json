@@ -1,0 +1,344 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/nautilus_shell"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 230013
+      },
+      "model": "hd2mission:item/evac_beacon_stowed"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230014
+      },
+      "model": "hd2mission:item/evac_beacon_deployed"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230015
+      },
+      "model": "hd2mission:item/evac_beacon_landed"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230016
+      },
+      "model": "hd2mission:item/evac_beacon_retracted"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230019
+      },
+      "model": "hd2mission:item/evac_beacon_beam"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230021
+      },
+      "model": "hd2mission:item/evac_beacon_deploy_01"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230022
+      },
+      "model": "hd2mission:item/evac_beacon_deploy_02"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230023
+      },
+      "model": "hd2mission:item/evac_beacon_deploy_03"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230024
+      },
+      "model": "hd2mission:item/evac_beacon_deploy_04"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230025
+      },
+      "model": "hd2mission:item/evac_beacon_deploy_05"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230026
+      },
+      "model": "hd2mission:item/evac_beacon_deploy_06"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230027
+      },
+      "model": "hd2mission:item/evac_beacon_deploy_07"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230028
+      },
+      "model": "hd2mission:item/evac_beacon_deploy_08"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230029
+      },
+      "model": "hd2mission:item/evac_beacon_deploy_09"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230030
+      },
+      "model": "hd2mission:item/evac_beacon_deploy_10"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230031
+      },
+      "model": "hd2mission:item/evac_beacon_deploy_11"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230032
+      },
+      "model": "hd2mission:item/evac_beacon_deploy_12"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230033
+      },
+      "model": "hd2mission:item/evac_beacon_deploy_13"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230034
+      },
+      "model": "hd2mission:item/evac_beacon_deploy_14"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230035
+      },
+      "model": "hd2mission:item/evac_beacon_deploy_15"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230036
+      },
+      "model": "hd2mission:item/evac_beacon_deploy_16"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230037
+      },
+      "model": "hd2mission:item/evac_beacon_deploy_17"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230038
+      },
+      "model": "hd2mission:item/evac_beacon_deploy_18"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230039
+      },
+      "model": "hd2mission:item/evac_beacon_deploy_19"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230040
+      },
+      "model": "hd2mission:item/evac_beacon_deploy_20"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230041
+      },
+      "model": "hd2mission:item/evac_beacon_deploy_21"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230042
+      },
+      "model": "hd2mission:item/evac_beacon_deploy_22"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230043
+      },
+      "model": "hd2mission:item/evac_beacon_deploy_23"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230061
+      },
+      "model": "hd2mission:item/evac_beacon_fall_01"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230062
+      },
+      "model": "hd2mission:item/evac_beacon_fall_02"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230063
+      },
+      "model": "hd2mission:item/evac_beacon_fall_03"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230064
+      },
+      "model": "hd2mission:item/evac_beacon_fall_04"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230065
+      },
+      "model": "hd2mission:item/evac_beacon_fall_05"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230066
+      },
+      "model": "hd2mission:item/evac_beacon_fall_06"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230067
+      },
+      "model": "hd2mission:item/evac_beacon_fall_07"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230068
+      },
+      "model": "hd2mission:item/evac_beacon_fall_08"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230069
+      },
+      "model": "hd2mission:item/evac_beacon_fall_09"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230070
+      },
+      "model": "hd2mission:item/evac_beacon_fall_10"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230071
+      },
+      "model": "hd2mission:item/evac_beacon_fall_11"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230072
+      },
+      "model": "hd2mission:item/evac_beacon_fall_12"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230073
+      },
+      "model": "hd2mission:item/evac_beacon_fall_13"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230074
+      },
+      "model": "hd2mission:item/evac_beacon_fall_14"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230075
+      },
+      "model": "hd2mission:item/evac_beacon_fall_15"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230080
+      },
+      "model": "hd2mission:item/evac_beacon_retract_00"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230081
+      },
+      "model": "hd2mission:item/evac_beacon_retract_01"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230082
+      },
+      "model": "hd2mission:item/evac_beacon_retract_02"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230083
+      },
+      "model": "hd2mission:item/evac_beacon_retract_03"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230084
+      },
+      "model": "hd2mission:item/evac_beacon_retract_04"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230085
+      },
+      "model": "hd2mission:item/evac_beacon_retract_05"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230086
+      },
+      "model": "hd2mission:item/evac_beacon_retract_06"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230087
+      },
+      "model": "hd2mission:item/evac_beacon_retract_07"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230091
+      },
+      "model": "hd2mission:item/evac_beacon_seal_01"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230092
+      },
+      "model": "hd2mission:item/evac_beacon_seal_02"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230093
+      },
+      "model": "hd2mission:item/evac_beacon_seal_03"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230094
+      },
+      "model": "hd2mission:item/evac_beacon_seal_04"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 230095
+      },
+      "model": "hd2mission:item/evac_beacon_seal_05"
+    }
+  ]
+}

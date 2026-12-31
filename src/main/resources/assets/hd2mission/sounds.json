@@ -1,0 +1,29 @@
+{
+  "deck_release": {
+    "sounds": [{ "name": "hd2mission:deck_release", "preload": true }]
+  },
+  "return_lift": {
+    "sounds": [{ "name": "hd2mission:return_lift", "preload": true }]
+  },
+  "iron_sparks": {
+    "sounds": [{ "name": "hd2mission:iron_sparks", "preload": true }]
+  },
+  "orbit_warp_depart": {
+    "sounds": [{ "name": "hd2mission:orbit_warp_depart", "preload": true }]
+  },
+  "orbit_warp_arrive": {
+    "sounds": [{ "name": "hd2mission:orbit_warp_arrive", "preload": true }]
+  },
+  "orbit_cruise_engage": {
+    "sounds": [{ "name": "hd2mission:orbit_cruise_engage", "preload": true }]
+  },
+  "orbit_cruise_loop": {
+    "sounds": [{ "name": "hd2mission:orbit_cruise_loop", "preload": true }]
+  },
+  "orbit_cruise_arrive": {
+    "sounds": [{ "name": "hd2mission:orbit_cruise_arrive", "preload": true }]
+  },
+  "patrol_radio": {
+    "sounds": [{ "name": "hd2mission:patrol_radio", "preload": true, "attenuation_distance": 128 }]
+  }
+}

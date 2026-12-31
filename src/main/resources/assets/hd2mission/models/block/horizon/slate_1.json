@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "hd2mission:block/horizon/slate_1_side",
+    "top": "hd2mission:block/horizon/slate_1_top",
+    "bottom": "hd2mission:block/horizon/slate_1_side"
+  }
+}

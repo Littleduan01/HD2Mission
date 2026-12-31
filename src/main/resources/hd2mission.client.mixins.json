@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.myhd2.hd2mission.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "CameraArbiterMixin", "EvacPanelKeyboardMixin", "PlayerPoseArbiterMixin", "EvacPanelFirstPersonMixin",
+    "StarTableMixin", "BoardDisplayMixin", "BoardPlayerMixin", "LaunchFrameMixin",
+    "ArmoryCapeMixin", "WristMouseMixin", "WristHandMixin", "RagdollPartRenderMixin",
+    "CrawlKeyConflictMixin", "DeckSkyMixin", "PersistentScoreSoundMixin", "LocalBodyMixin",
+    "LevelRendererChunkPumpMixin", "SectionRenderDispatcherBudgetMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

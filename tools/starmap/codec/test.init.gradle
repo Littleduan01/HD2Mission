@@ -1,0 +1,26 @@
+// Opt-in probe only, run from mods/HD2Mission with Java 21:
+// .\gradlew.bat --offline -I tools/starmap/codec/test.init.gradle starMapCodecTest
+// Keep the Minecraft-dependent probes out of the normal pure-Java test suite.
+gradle.afterProject { p ->
+    if (p.name != 'hd2mission' || p != p.rootProject) return
+    def classes = p.layout.buildDirectory.dir('starmap/codec-classes')
+    def game = p.sourceSets.main.output + p.sourceSets.main.compileClasspath
+    def compile = p.tasks.register('compileStarMapCodecTest', JavaCompile) {
+        dependsOn p.tasks.named('classes')
+        source p.fileTree('tools/starmap/codec/src') { include '**/*.java' }
+        classpath = game + p.configurations.testCompileClasspath
+        destinationDirectory.set(classes)
+        options.encoding = 'UTF-8'
+    }
+    p.tasks.register('starMapCodecTest', Test) {
+        dependsOn compile
+        classpath = p.files(classes) + game + p.configurations.testRuntimeClasspath +
+                p.fileTree("build/moddev/artifacts") { include "*-client-extra-aka-minecraft-resources.jar" }
+        testClassesDirs = p.files(classes)
+        useJUnitPlatform()
+        testLogging {
+            events 'passed', 'failed', 'standardOut'
+            exceptionFormat = 'full'
+        }
+    }
+}

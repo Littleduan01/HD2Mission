@@ -1,0 +1,29 @@
+// Standalone, optional integration probe. No server startup and no DB, network, or player access.
+// From HD2Mission with Core, HD2Game, HD2Proxy and normal mod dependencies already built:
+// .\gradlew.bat --offline -I tools/launch/operation-check/probe.init.gradle operationCrewCheck
+gradle.afterProject { p ->
+    if (p != p.rootProject || p.name != 'hd2mission') return
+    def classes = p.layout.buildDirectory.dir('operation-check/classes')
+    def plugins = p.files(p.file('../../plugins/HD2Game/build/libs/hd2game-0.2.2.jar'),
+                          p.file('../../plugins/HD2Proxy/build/libs/hd2proxy-0.2.0.jar'))
+    def game = p.sourceSets.main.output + p.sourceSets.main.compileClasspath + plugins
+    def compile = p.tasks.register('compileOperationCrewCheck', JavaCompile) {
+        dependsOn p.tasks.named('classes')
+        source p.fileTree('tools/launch/operation-check/src') { include '**/*.java' }
+        classpath = game
+        destinationDirectory.set(classes)
+        options.encoding = 'UTF-8'
+        options.compilerArgs.add('-proc:none')
+        doFirst {
+            plugins.each { if (!it.isFile()) throw new GradleException("Build the plugin JAR first: " + it.name) }
+        }
+    }
+    p.tasks.register('operationCrewCheck', JavaExec) {
+        dependsOn compile
+        mainClass = 'com.myhd2.hd2mission.client.starmap.OperationCrewCheck'
+        classpath = p.files(classes) + game + p.configurations.testRuntimeClasspath +
+                p.fileTree("build/moddev/artifacts") { include "*-client-extra-aka-minecraft-resources.jar" }
+        jvmArgs '-Djava.awt.headless=true'
+        maxHeapSize = '768m'
+    }
+}

@@ -1,0 +1,111 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.143'
+}
+
+// ---------------------------------------------------------------------------------------------
+// Machine-specific absolute paths.
+//
+// These used to live in gradle.properties, which meant every machine that checked out the repository and
+// had a different drive letter had to rewrite tracked files - two commits exist purely for that, and they
+// fight each other on every pull. They now live in <repo>/local.properties, which is gitignored: one file
+// per machine, no tracked diff.
+//
+// Loaded here, right after the plugins block (Gradle allows nothing before it except buildscript and
+// pluginManagement), and written into ext because Project.property() consults ext before the
+// gradle.properties defaults - so the existing `project.tacz_jar_path` references below are unchanged.
+// ---------------------------------------------------------------------------------------------
+// Shared local.properties loader: keeps project.ext keys identical.
+apply from: new File(rootDir, 'gradle/hd2-local.gradle')
+// ---------------------------------------------------------------------------------------------
+
+
+group = project.mod_group_id
+version = project.mod_version
+base.archivesName = project.mod_id
+
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(21) }
+    withSourcesJar()
+}
+
+neoForge {
+    version = project.neoforge_version
+    validateAccessTransformers = true
+    runs {
+        client { client(); gameDirectory = project.file('run/client') }
+        server { server(); gameDirectory = project.file('run/server') }
+    }
+    interfaceInjectionData = files()
+}
+
+repositories {
+    mavenLocal()
+    mavenCentral()
+}
+
+dependencies {
+    compileOnly files(project.geckolib_jar_path) // Runtime installed on all MyHD2 nodes
+    compileOnly files(project.tacz_jar_path) // TaCZ gun-hit event for the supply pod health
+    compileOnly fileTree(dir: file(project.findProperty('hd2objectives_jar_dir') ?: '../HD2Objectives/build/libs'),
+            include: 'hd2objectives-*.jar', exclude: '*-sources.jar')
+    compileOnly fileTree(dir: project.hd2weapons_jar_dir,
+            include: 'hd2weapons-*.jar', exclude: '*-sources.jar')
+    compileOnly fileTree(dir: project.hd2core_jar_dir,
+            include: 'hd2core-*.jar', exclude: '*-sources.jar')
+    // allow tests to exercise shared protocol & ClientCameraArbiter (pure JVM test runs)
+    testCompileOnly fileTree(dir: project.hd2core_jar_dir, include: 'hd2core-*.jar', exclude: '*-sources.jar')
+    testRuntimeOnly fileTree(dir: project.hd2core_jar_dir, include: 'hd2core-*.jar', exclude: '*-sources.jar')
+    testCompileOnly fileTree(dir: project.hd2weapons_jar_dir, include: 'hd2weapons-*.jar', exclude: '*-sources.jar')
+    testRuntimeOnly fileTree(dir: project.hd2weapons_jar_dir, include: 'hd2weapons-*.jar', exclude: '*-sources.jar')
+    testCompileOnly fileTree(dir: file(project.findProperty('hd2objectives_jar_dir') ?: '../HD2Objectives/build/libs'), include: 'hd2objectives-*.jar', exclude: '*-sources.jar')
+    testRuntimeOnly fileTree(dir: file(project.findProperty('hd2objectives_jar_dir') ?: '../HD2Objectives/build/libs'), include: 'hd2objectives-*.jar', exclude: '*-sources.jar')
+    testCompileOnly files(layout.buildDirectory.file("moddev/artifacts/neoforge-${project.neoforge_version}-merged.jar").get().asFile)
+    testRuntimeOnly files(layout.buildDirectory.file("moddev/artifacts/neoforge-${project.neoforge_version}-merged.jar").get().asFile)
+    testCompileOnly files(project.geckolib_jar_path)
+    testRuntimeOnly files(project.geckolib_jar_path)
+
+    testImplementation 'com.google.code.gson:gson:2.10.1'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs << '-Xlint:all,-serial,-processing'
+}
+tasks.withType(Javadoc).configureEach {
+    options.encoding = 'UTF-8'
+    options.addStringOption('Xdoclint:none', '-quiet')
+}
+configurations {
+    testCompileOnly.extendsFrom compileOnly
+    testRuntimeOnly.extendsFrom compileClasspath
+}
+
+tasks.named('test', Test).configure {
+    useJUnitPlatform()
+    testLogging {
+        events 'passed', 'failed', 'skipped'
+        exceptionFormat = 'full'
+    }
+}
+tasks.named('processResources', ProcessResources).configure {
+    var expandProps = [
+            'minecraft_version': project.minecraft_version,
+            'minecraft_version_range': project.minecraft_version_range,
+            'neoforge_version': project.neoforge_version,
+            'neoforge_version_range': project.neoforge_version_range,
+            'mod_id': project.mod_id,
+            'mod_name': project.mod_name,
+            'mod_version': project.mod_version,
+            'mod_authors': project.mod_authors,
+            'mod_description': project.mod_description,
+            'mod_license': project.mod_license
+    ]
+    filesMatching(['META-INF/neoforge.mods.toml']) { expand expandProps }
+}
+jar {
+    archiveBaseName = 'hd2mission'
+    archiveVersion = project.version
+}

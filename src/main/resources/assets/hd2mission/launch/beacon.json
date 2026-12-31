@@ -1,0 +1,10 @@
+{
+  "vertex": "hd2mission:deck_beacon",
+  "fragment": "hd2mission:deck_beacon",
+  "samplers": [{"name":"Sampler0"}],
+  "uniforms": [
+    {"name":"ToWorld", "type":"matrix4x4", "count":16, "values":[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]},
+    {"name":"Origin", "type":"float", "count":3, "values":[0,0,0]},
+    {"name":"Aim", "type":"float", "count":3, "values":[0,0,0]}
+  ]
+}
